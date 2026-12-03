@@ -1,0 +1,364 @@
+{
+  "categories": [
+    {
+      "name": "🏠 Renta",
+      "block": "fijos",
+      "group": "Hogar",
+      "replaces": [
+        "🏠 Renta"
+      ]
+    },
+    {
+      "name": "💡 Electricidad",
+      "block": "fijos",
+      "group": "Hogar",
+      "replaces": [
+        "💡 Electricidad"
+      ]
+    },
+    {
+      "name": "💧 Agua, basura y gas",
+      "block": "fijos",
+      "group": "Hogar",
+      "replaces": [
+        "💧 Servicios Hogar"
+      ]
+    },
+    {
+      "name": "📱 Teléfono",
+      "block": "fijos",
+      "group": "Hogar",
+      "replaces": [
+        "📱 Teléfono"
+      ]
+    },
+    {
+      "name": "📶 Internet",
+      "block": "fijos",
+      "group": "Hogar",
+      "replaces": [
+        "📶 Internet"
+      ]
+    },
+    {
+      "name": "📺 Suscripciones",
+      "block": "fijos",
+      "group": "Hogar",
+      "replaces": [
+        "📺 Suscripciones",
+        "🎟️ Membresía"
+      ]
+    },
+    {
+      "name": "🧽 Limpieza y casa",
+      "block": "fijos",
+      "group": "Hogar",
+      "replaces": [
+        "🧼 Laundry",
+        "🧼 Limpieza",
+        "🧽 Servicio de casa"
+      ]
+    },
+    {
+      "name": "🛒 Supermercado",
+      "block": "fijos",
+      "group": "Comida",
+      "replaces": [
+        "🛒 Supermercado",
+        "🏍️ Colmado",
+        "🍛Meal Prep"
+      ]
+    },
+    {
+      "name": "🥬 Verdulero",
+      "block": "fijos",
+      "group": "Comida",
+      "replaces": [
+        "🥬 Verdulero"
+      ]
+    },
+    {
+      "name": "🌮 Comida callejera",
+      "block": "fijos",
+      "group": "Comida",
+      "replaces": [
+        "🚗 Delivery",
+        "🍕 Fast Food"
+      ]
+    },
+    {
+      "name": "🛵 Combustible y peajes",
+      "block": "fijos",
+      "group": "Vehículo",
+      "replaces": [
+        "🛵 Combustible",
+        "🚗 Peajes / Estacionamientos",
+        "💸 Propinas"
+      ]
+    },
+    {
+      "name": "💖 Dinerito de Mami",
+      "block": "fijos",
+      "group": "Familia",
+      "replaces": [
+        "💖 Dinerito de Mami"
+      ]
+    },
+    {
+      "name": "❗ Imprevistos",
+      "block": "fijos",
+      "group": "Otros",
+      "replaces": [
+        "❗️Extra 1",
+        "‼️Extra 2"
+      ]
+    },
+    {
+      "name": "💅 Uñas",
+      "block": "variables",
+      "group": "Cuidado",
+      "replaces": [
+        "💅 Uñas"
+      ]
+    },
+    {
+      "name": "💇 Pelo",
+      "block": "variables",
+      "group": "Cuidado",
+      "replaces": [
+        "💇 Pelo"
+      ]
+    },
+    {
+      "name": "🌿 Piel y belleza",
+      "block": "variables",
+      "group": "Cuidado",
+      "replaces": [
+        "🌿 Productos de la piel",
+        "👁️‍🗨️ Cejas",
+        "💄 Maquillaje"
+      ]
+    },
+    {
+      "name": "💊 Farmacia",
+      "block": "variables",
+      "group": "Salud",
+      "replaces": [
+        "💊 Vitaminas / Suplementos"
+      ]
+    },
+    {
+      "name": "🩺 Médico",
+      "block": "variables",
+      "group": "Salud",
+      "replaces": [
+        "👩‍⚕️ Consulta médica",
+        "🧠 Terapia",
+        "🚑 Emergencias"
+      ]
+    },
+    {
+      "name": "🏋️ Deporte",
+      "block": "variables",
+      "group": "Salud",
+      "replaces": [
+        "🏋️‍♀️ Gym",
+        "🏅 Deporte",
+        "🤿 Diving"
+      ]
+    },
+    {
+      "name": "🎉 Salidas",
+      "block": "variables",
+      "group": "Ocio",
+      "replaces": [
+        "🎉 Salidas",
+        "🎶 Concierto"
+      ]
+    },
+    {
+      "name": "🎁 Regalos y donaciones",
+      "block": "variables",
+      "group": "Familia",
+      "replaces": [
+        "🎁 Regalos",
+        "🙏 Diezmo",
+        "🤲 Donaciones"
+      ]
+    },
+    {
+      "name": "👗 Ropa / Accesorios",
+      "block": "variables",
+      "group": "Compras",
+      "replaces": [
+        "👗 Ropa / Accesorios"
+      ]
+    },
+    {
+      "name": "🛍️ Compras en línea",
+      "block": "variables",
+      "group": "Compras",
+      "replaces": [
+        "🛍️ Compras",
+        "📦 Courrier"
+      ]
+    },
+    {
+      "name": "🛋️ Casa y muebles",
+      "block": "variables",
+      "group": "Compras",
+      "replaces": [
+        "🏡 Compras Loft",
+        "🖼️ Decoración"
+      ]
+    },
+    {
+      "name": "🚕 Uber / Taxi",
+      "block": "variables",
+      "group": "Vehículo",
+      "replaces": [
+        "🚕 Uber",
+        "🚗 Transporte"
+      ]
+    },
+    {
+      "name": "🛠️ Mantenimiento vehículo",
+      "block": "variables",
+      "group": "Vehículo",
+      "replaces": [
+        "🛠️ Mantenimiento",
+        "🛠️ Reparaciones",
+        "🚿 Lavado vehículo",
+        "🛡️ Seguro vehículo",
+        "💼 Marbete"
+      ]
+    },
+    {
+      "name": "✈️ Vuelos",
+      "block": "variables",
+      "group": "Viajes",
+      "replaces": [
+        "✈️ Viajes"
+      ]
+    },
+    {
+      "name": "🏨 Alojamiento",
+      "block": "variables",
+      "group": "Viajes",
+      "replaces": []
+    },
+    {
+      "name": "🚙 Renta de vehículo",
+      "block": "variables",
+      "group": "Viajes",
+      "replaces": [
+        "🚘 Pago Vehículo"
+      ]
+    },
+    {
+      "name": "🧳 Gastos de viaje",
+      "block": "variables",
+      "group": "Viajes",
+      "replaces": []
+    }
+  ],
+  "map": {
+    "🏠 Renta": "🏠 Renta",
+    "🏠 Hipoteca": null,
+    "💡 Electricidad": "💡 Electricidad",
+    "💧 Servicios Hogar": "💧 Agua, basura y gas",
+    "📱 Teléfono": "📱 Teléfono",
+    "📶 Internet": "📶 Internet",
+    "📺 Suscripciones": "📺 Suscripciones",
+    "🖼️ Decoración": "🛋️ Casa y muebles",
+    "🧼 Laundry": "🧽 Limpieza y casa",
+    "🧼 Limpieza": "🧽 Limpieza y casa",
+    "🧽 Servicio de casa": "🧽 Limpieza y casa",
+    "🏡 Compras Loft": "🛋️ Casa y muebles",
+    "🛒 Supermercado": "🛒 Supermercado",
+    "🏍️ Colmado": "🛒 Supermercado",
+    "🥬 Verdulero": "🥬 Verdulero",
+    "🍛Meal Prep": "🛒 Supermercado",
+    "🍕 Fast Food": "🌮 Comida callejera",
+    "🚗 Delivery": "🌮 Comida callejera",
+    "🚗 Transporte": "🚕 Uber / Taxi",
+    "🚕 Uber": "🚕 Uber / Taxi",
+    "🛵 Combustible": "🛵 Combustible y peajes",
+    "🚗 Peajes / Estacionamientos": "🛵 Combustible y peajes",
+    "🚘 Pago Vehículo": "🚙 Renta de vehículo",
+    "🛡️ Seguro vehículo": "🛠️ Mantenimiento vehículo",
+    "💼 Marbete": "🛠️ Mantenimiento vehículo",
+    "🛠️ Mantenimiento": "🛠️ Mantenimiento vehículo",
+    "🛠️ Reparaciones": "🛠️ Mantenimiento vehículo",
+    "🚿 Lavado vehículo": "🛠️ Mantenimiento vehículo",
+    "👩‍⚕️ Seguro médico": null,
+    "👩‍⚕️ Consulta médica": "🩺 Médico",
+    "🚑 Emergencias": "🩺 Médico",
+    "💊 Vitaminas / Suplementos": "💊 Farmacia",
+    "🧠 Terapia": "🩺 Médico",
+    "🏋️‍♀️ Gym": "🏋️ Deporte",
+    "🏅 Deporte": "🏋️ Deporte",
+    "💇 Pelo": "💇 Pelo",
+    "💅 Uñas": "💅 Uñas",
+    "👁️‍🗨️ Cejas": "🌿 Piel y belleza",
+    "💄 Maquillaje": "🌿 Piel y belleza",
+    "🌿 Productos de la piel": "🌿 Piel y belleza",
+    "👗 Ropa / Accesorios": "👗 Ropa / Accesorios",
+    "🐾 Comida mascota": null,
+    "🐾 Veterinaria": null,
+    "🐾 Seguro mascota": null,
+    "📚 Estudios": null,
+    "📫 Cursos": null,
+    "🎨 Clases": null,
+    "📚 Libros": null,
+    "📒 Material de estudio": null,
+    "💖 Dinerito de Mami": "💖 Dinerito de Mami",
+    "💖 Dinerito de Papi": null,
+    "💖 Dinerito de Abu": null,
+    "👶 Guardería": null,
+    "❤️👩‍❤️‍💋‍👨 Aniversario": null,
+    "🎁 Regalos": "🎁 Regalos y donaciones",
+    "🙏 Diezmo": "🎁 Regalos y donaciones",
+    "🤲 Donaciones": "🎁 Regalos y donaciones",
+    "🎉 Salidas": "🎉 Salidas",
+    "🎶 Concierto": "🎉 Salidas",
+    "✈️ Viajes": "✈️ Vuelos",
+    "🤿 Diving": "🏋️ Deporte",
+    "🎟️ Membresía": "📺 Suscripciones",
+    "🛍️ Compras": "🛍️ Compras en línea",
+    "📦 Courrier": "🛍️ Compras en línea",
+    "💳 Tarjeta de crédito": null,
+    "💳 Préstamo personal 1": null,
+    "💳 Préstamo personal 2": null,
+    "🏦 Scotiabank": null,
+    "🏦 BHD": null,
+    "💳 APAP": null,
+    "💳 Jetblue": null,
+    "💸 Propinas": "🛵 Combustible y peajes",
+    "❗️Extra 1": "❗ Imprevistos",
+    "‼️Extra 2": "❗ Imprevistos"
+  },
+  "dropped": [
+    "🏠 Hipoteca",
+    "👩‍⚕️ Seguro médico",
+    "🐾 Comida mascota",
+    "🐾 Veterinaria",
+    "🐾 Seguro mascota",
+    "📚 Estudios",
+    "📫 Cursos",
+    "🎨 Clases",
+    "📚 Libros",
+    "📒 Material de estudio",
+    "💖 Dinerito de Papi",
+    "💖 Dinerito de Abu",
+    "👶 Guardería",
+    "❤️👩‍❤️‍💋‍👨 Aniversario",
+    "💳 Tarjeta de crédito",
+    "💳 Préstamo personal 1",
+    "💳 Préstamo personal 2",
+    "🏦 Scotiabank",
+    "🏦 BHD",
+    "💳 APAP",
+    "💳 Jetblue"
+  ]
+}

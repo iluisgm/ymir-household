@@ -1,0 +1,66 @@
+# --- Dependencies -------------------------------------------------------
+# Rebuilt by `npm install`. Never commit: esbuild and rollup ship a
+# different compiled binary per platform, so a Windows tree and a macOS
+# tree cannot share one node_modules.
+REACT/node_modules/
+
+# --- Build output -------------------------------------------------------
+# Every `python refresh.py` rewrites these whole files. Tracking them would
+# mean a merge conflict on every single rebuild, on files nobody hand-edited.
+# Each machine regenerates them locally.
+HTML/Financial.html
+REACT/dist/
+SRC/data/financial.json
+SRC/data/.built-from
+SRC/data/.source-stamp
+
+# Copies made by REACT/scripts/sync-data.mjs before dev/build.
+# The originals (SRC/data/financial.json, SRC/assets/fonts.css) are the real ones.
+REACT/src/data/financial.json
+REACT/src/fonts.css
+
+# --- Python -------------------------------------------------------------
+__pycache__/
+*.py[cod]
+
+# --- Machine-specific ---------------------------------------------------
+# Your workbook path and your Claude permissions differ per machine.
+# ymir.config.json.example is committed; the real one is not.
+ymir.config.json
+# The old name, still read as a fallback until the cutover.
+planifesto.config.json
+.claude/settings.local.json
+
+# --- Data, backups, archives -------------------------------------------
+# These live in OneDrive, which versions them and lets you co-author the
+# workbook. .xlsx is binary: git cannot merge it, and each save would add
+# another full 2.7 MB copy to the repo forever.
+EXCEL DATA/
+BACKUPS/
+ARCHIVE/
+# Joy's Google secrets live in ~/.claude/channels/secretary/google/,
+# never here; these catch a copy dropped in by mistake. Originals of emails
+# are real mail.
+client_secret*.json
+*-token.json
+*.eml
+
+# Notices between the family center's divisions hold amounts and names, and
+# each division's own data (the merchant list, ...) is built from their records.
+TRAY/
+DIVISIONS/
+*.xlsx
+*.zip
+
+# --- OS noise -----------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Ymir's own logs (python ymir.py run) ----------------------------
+logs/
+
+# --- The office's reference pictures ------------------------------------
+# Pinterest and Grok images used as style references for OFFICE/. Other
+# people's art: kept on this machine only, never committed or served.
+OFFICE/refs/

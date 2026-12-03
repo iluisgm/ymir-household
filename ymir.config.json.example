@@ -1,0 +1,17 @@
+{
+  "_comment": "Copy me to ymir.config.json and fill in YOUR values. That file is gitignored, because it differs per machine and holds your household's details. Setting $YMIR_DATA_ROOT overrides data_root. Verify with: python3 ymir_paths.py",
+  "_what_goes_here": "data_root is the OneDrive folder that CONTAINS 'EXCEL DATA' -- not the .xlsx itself.",
+  "_windows_example": "C:/Users/<you>/OneDrive/Ymir",
+  "_macos_example": "/Users/<you>/Library/CloudStorage/OneDrive-Personal/Ymir",
+
+  "data_root": "",
+
+  "_household": "Who lives in the household and where the agents reach them, e.g. people: [\"Maria\", \"Jose\"], telegram_users: [\"123456789\"]. A key left empty keeps the sample household (Beto and Ana) that the docs and tests use.",
+  "household": {
+    "people": [],
+    "mac_user": "",
+    "telegram_group": null,
+    "telegram_users": [],
+    "google_account": ""
+  }
+}

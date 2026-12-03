@@ -1,0 +1,113 @@
+{
+  "about": "Everything Ymir runs, started and watched by `python ymir.py run` (SRC/ymir/supervisor.py), the one Ymir service in MicroTerminal Manager. To add an agent: add an entry here, then `python ymir.py reload` (a new entry only) or restart Ymir. {python} is the Python running Ymir, {repo} this folder, {home} the user's folder; {claude}, {bash}, {telegram_dir} and {channels} come from ymir.config.json, with the defaults in SRC/ymir/registry.py.",
+  "control_port": 9193,
+  "services": [
+    {
+      "id": "dashboard",
+      "name": "Panel Financial",
+      "enabled": true,
+      "argv": ["{bash}", "serve-lan.sh", "9192"],
+      "port": 9192,
+      "stop_grace_s": 6,
+      "note": "The two dashboards on the LAN. Port 9192 because whisper holds 8080."
+    },
+    {
+      "id": "joy-watch",
+      "name": "Joy: lector de cargos",
+      "enabled": true,
+      "argv": ["{python}", "SRC/joy/charges.py", "watch", "--every", "300"],
+      "env": {"PYTHONIOENCODING": "utf-8"},
+      "conflicts": ["^pythonw?\\.exe .*charges\\.py watch"],
+      "stop_grace_s": 6,
+      "note": "Reads Joy's Gmail every 5 minutes and leaves notices in Erwin's tray. Needs her Google sign-in on this PC (JOY/GOOGLE_SETUP.md). Only one watch, ever."
+    },
+    {
+      "id": "erwin",
+      "name": "Erwin (Telegram)",
+      "enabled": true,
+      "argv": ["{claude}", "--agent", "erwin", "--channels", "plugin:telegram@claude-plugins-official",
+               "--permission-mode", "auto", "--disallowedTools", "Read(~/.claude/channels/**)"],
+      "env": {"TELEGRAM_STATE_DIR": "{telegram_dir}"},
+      "conflicts": ["^claude\\.exe .*--agent (accountant|erwin)\\b.*plugin:telegram",
+                    {"match": "^bun\\.exe bun run .*telegram", "orphan": true, "bot": "{telegram_dir}"}],
+      "stop_grace_s": 8,
+      "ctrl_c_twice": true,
+      "max_restarts_per_hour": 4,
+      "note": "Erwin on Telegram. Two copies would fight over the bot, so Ymir never starts one while another (or a Telegram poller left behind) is running."
+    },
+    {
+      "id": "erwin-announce",
+      "name": "Erwin: avisos en Finanzas",
+      "enabled": true,
+      "argv": ["{python}", "SRC/etl/announce.py", "watch", "--topic", "360"],
+      "env": {"PYTHONIOENCODING": "utf-8", "TELEGRAM_STATE_DIR": "{telegram_dir}"},
+      "conflicts": ["^pythonw?\\.exe .*announce\\.py watch"],
+      "stop_grace_s": 6,
+      "note": "Posts each new notice in Finance (topic 360). It only sends, so it does not compete with Erwin for the bot's messages."
+    },
+    {
+      "id": "ymir-watch",
+      "name": "Ymir: vigilancia",
+      "enabled": true,
+      "argv": ["{python}", "SRC/ymir/watch.py", "watch", "--topic", "357"],
+      "env": {"PYTHONIOENCODING": "utf-8", "TELEGRAM_STATE_DIR": "{channels}/ymir-admin"},
+      "conflicts": ["^pythonw?\\.exe .*ymir[\\\\/]watch\\.py watch"],
+      "stop_grace_s": 6,
+      "note": "No model. Polls Ymir's own status and posts in Ymir's topic when a service fails, is blocked or comes back, plus a digest at 08:00. Topic 357 is Staff Management in the household group."
+    },
+    {
+      "id": "ymir-agent",
+      "name": "Ymir (Telegram)",
+      "enabled": true,
+      "argv": ["{claude}", "--agent", "ymir", "--channels", "plugin:telegram@claude-plugins-official",
+               "--permission-mode", "auto", "--disallowedTools", "Read(~/.claude/channels/**)",
+               "Bash(*channels*)", "PowerShell(*channels*)", "Edit", "Write", "NotebookEdit"],
+      "env": {"TELEGRAM_STATE_DIR": "{channels}/ymir-admin"},
+      "conflicts": ["^claude\\.exe .*--agent ymir\\b.*plugin:telegram",
+                    {"match": "^bun\\.exe bun run .*telegram", "orphan": true, "bot": "{channels}/ymir-admin"}],
+      "stop_grace_s": 8,
+      "ctrl_c_twice": true,
+      "max_restarts_per_hour": 4,
+      "note": "Ymir the admin on Telegram, with her own bot. She watches, and builds new agents only through SRC/ymir/kit.py and `ymir.py factory` (stage 2); Edit and Write stay denied. Needs channels/ymir-admin/.env and access.json (YMIR-AGENT.md, chunk B)."
+    },
+    {
+      "id": "joy",
+      "name": "Joy",
+      "enabled": true,
+      "argv": ["{claude}", "--agent", "joy", "--channels", "plugin:telegram@claude-plugins-official",
+               "--permission-mode", "auto", "--disallowedTools", "Read(~/.claude/channels/**)",
+               "Bash(*channels*)", "PowerShell(*channels*)"],
+      "env": {"TELEGRAM_STATE_DIR": "{channels}/joy"},
+      "conflicts": ["^claude\\.exe .*--agent joy\\s.*plugin:telegram",
+                    {"match": "^bun\\.exe bun run .*telegram", "orphan": true, "bot": "{channels}/joy"}],
+      "stop_grace_s": 8,
+      "ctrl_c_twice": true,
+      "max_restarts_per_hour": 4,
+      "note": "Joy on Telegram, with its own bot. Made by the kit (SRC/ymir/kit.py); disabled until `kit.py enable joy`."
+    },
+    {
+      "id": "joy-remind",
+      "name": "Joy: recordatorios",
+      "enabled": true,
+      "argv": ["{python}", "SRC/joy/reminders.py", "watch", "--topic", "436"],
+      "env": {"PYTHONIOENCODING": "utf-8", "TELEGRAM_STATE_DIR": "{channels}/joy"},
+      "conflicts": ["^pythonw?\\.exe .*reminders\\.py watch"],
+      "stop_grace_s": 6,
+      "note": "No model. Sends Joy's reminders from DIVISIONS/joy/reminders.json in Secretary (topic 436), so a restart never loses one. It only sends, so it does not compete with Joy for her bot's messages."
+    },
+    {
+      "id": "inventory",
+      "name": "Inventario del hogar",
+      "enabled": false,
+      "argv": [],
+      "note": "Space for the home inventory agent (.claude/agents/inventory.md). No behaviour yet."
+    },
+    {
+      "id": "health",
+      "name": "Salud",
+      "enabled": false,
+      "argv": [],
+      "note": "Space for the health agent (.claude/agents/health.md). No behaviour yet."
+    }
+  ]
+}

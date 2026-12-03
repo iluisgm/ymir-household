@@ -1,0 +1,92 @@
+{
+ "about": "Well-known merchants in the Dominican Republic and online, with the category a charge there most likely belongs to, in the workbook's own Categorias strings. SRC/etl/merchants.py uses an entry only when neither what Beto and Ana taught nor their own ledger knows the merchant, and a key matches only as whole words. A guess from the brand is always confirmed with them. Researched 2026-09-24: fuel stations, pharmacies, supermarkets and couriers (sources below). The utilities, telecoms, subscriptions, fast food, travel, cinemas and home stores are well-known names, not researched one by one. Their own merchants (Nacional, La Sirena, Pricesmart, Farmacia Carol, Claro, CAASD, ...) come from the ledger, not from here.",
+ "sources": [
+  "https://ehplus.do/ocho-marcas-lideran-la-red-de-estaciones-de-combustibles-en-la-republica-dominicana/",
+  "https://www.conectate.com.do/articulo/empresas-gasolina-republica-dominicana/",
+  "https://www.diariolibre.com/actualidad/grupo-carol-adquiere-las-33-sucursales-de-farmax-BF10268018",
+  "https://eldinero.com.do/11323/farmacias-negocios-de-salud/",
+  "https://www.conectate.com.do/articulo/supermercados-republica-dominicana/",
+  "https://eldinero.com.do/9090/los-que-tienen-mas-hipermercados/",
+  "https://www.conectate.com.do/articulo/couriers-dominicanos-companias-envios-republica-dominicana/",
+  "https://revistamercado.do/empresas/el-impacto-de-los-couriers-en-el-comercio-electronico-dominicano/"
+ ],
+ "brands": [
+  {"concepto": "TotalEnergies", "keys": ["TOTALENERGIES", "TOTAL ENERGIES", "TOTAL"], "category": "🛵 Combustible", "kind": "fuel station"},
+  {"concepto": "Shell", "keys": ["SHELL"], "category": "🛵 Combustible", "kind": "fuel station"},
+  {"concepto": "Texaco", "keys": ["TEXACO"], "category": "🛵 Combustible", "kind": "fuel station"},
+  {"concepto": "Sunix", "keys": ["SUNIX"], "category": "🛵 Combustible", "kind": "fuel station"},
+  {"concepto": "Sigma", "keys": ["SIGMA"], "category": "🛵 Combustible", "kind": "fuel station"},
+  {"concepto": "Petromóvil", "keys": ["PETROMOVIL"], "category": "🛵 Combustible", "kind": "fuel station"},
+  {"concepto": "EcoPetróleo", "keys": ["ECOPETROLEO", "ECO PETROLEO"], "category": "🛵 Combustible", "kind": "fuel station"},
+  {"concepto": "Petronan", "keys": ["PETRONAN"], "category": "🛵 Combustible", "kind": "fuel station"},
+  {"concepto": "Axxon", "keys": ["AXXON"], "category": "🛵 Combustible", "kind": "fuel station"},
+
+  {"concepto": "Farmacia Carol", "keys": ["FARMACIA CAROL", "FARMACIAS CAROL", "FARMAX"], "category": "💊 Vitaminas / Suplementos", "kind": "pharmacy", "or": ["🌿 Productos de la piel", "💄 Maquillaje"]},
+  {"concepto": "Los Hidalgos", "keys": ["LOS HIDALGOS"], "category": "💊 Vitaminas / Suplementos", "kind": "pharmacy", "or": ["🌿 Productos de la piel", "💄 Maquillaje"]},
+  {"concepto": "Farmacia GBC", "keys": ["GBC", "MEDICAR GBC"], "category": "💊 Vitaminas / Suplementos", "kind": "pharmacy", "or": ["🌿 Productos de la piel", "💄 Maquillaje"]},
+  {"concepto": "Farmatodo", "keys": ["FARMATODO"], "category": "💊 Vitaminas / Suplementos", "kind": "pharmacy", "or": ["🌿 Productos de la piel", "💄 Maquillaje"]},
+  {"concepto": "FarmaValue", "keys": ["FARMAVALUE", "FARMA VALUE"], "category": "💊 Vitaminas / Suplementos", "kind": "pharmacy", "or": ["🌿 Productos de la piel", "💄 Maquillaje"]},
+  {"concepto": "Cruz Verde", "keys": ["CRUZ VERDE"], "category": "💊 Vitaminas / Suplementos", "kind": "pharmacy", "or": ["🌿 Productos de la piel", "💄 Maquillaje"]},
+
+  {"concepto": "Jumbo", "keys": ["JUMBO"], "category": "🛒 Supermercado", "kind": "supermarket"},
+  {"concepto": "Bravo", "keys": ["SUPERMERCADOS BRAVO", "SUPERMERCADO BRAVO", "BRAVO"], "category": "🛒 Supermercado", "kind": "supermarket"},
+  {"concepto": "Olé", "keys": ["HIPER OLE", "SUPERMERCADO OLE", "OLE"], "category": "🛒 Supermercado", "kind": "supermarket"},
+  {"concepto": "Super Pola", "keys": ["SUPER POLA", "SUPERMERCADO POLA", "POLA"], "category": "🛒 Supermercado", "kind": "supermarket"},
+  {"concepto": "La Cadena", "keys": ["LA CADENA"], "category": "🛒 Supermercado", "kind": "supermarket"},
+  {"concepto": "Plaza Lama", "keys": ["PLAZA LAMA"], "category": "🛒 Supermercado", "kind": "supermarket and department store", "or": ["🛍️ Compras", "🏡 Compras Loft"]},
+
+  {"concepto": "Aeropaq", "keys": ["AEROPAQ"], "category": "📦 Courrier", "kind": "courier"},
+  {"concepto": "Domex", "keys": ["DOMEX"], "category": "📦 Courrier", "kind": "courier"},
+  {"concepto": "EPS", "keys": ["EPS", "ENCARGOPAQ"], "category": "📦 Courrier", "kind": "courier"},
+  {"concepto": "BM Cargo", "keys": ["BM CARGO"], "category": "📦 Courrier", "kind": "courier"},
+  {"concepto": "Vimenpaq", "keys": ["VIMENPAQ"], "category": "📦 Courrier", "kind": "courier"},
+
+  {"concepto": "Edesur", "keys": ["EDESUR"], "category": "💡 Electricidad", "kind": "electricity company"},
+  {"concepto": "Edenorte", "keys": ["EDENORTE"], "category": "💡 Electricidad", "kind": "electricity company"},
+  {"concepto": "Edeeste", "keys": ["EDEESTE"], "category": "💡 Electricidad", "kind": "electricity company"},
+  {"concepto": "Altice", "keys": ["ALTICE"], "category": "📶 Internet", "kind": "telecom", "or": ["📱 Teléfono"]},
+
+  {"concepto": "inDrive", "keys": ["INDRIVE"], "category": "🚕 Uber", "kind": "ride app"},
+  {"concepto": "Paso Rápido", "keys": ["PASO RAPIDO"], "category": "🚗 Peajes / Estacionamientos", "kind": "toll tag"},
+
+  {"concepto": "Netflix", "keys": ["NETFLIX"], "category": "📺 Suscripciones", "kind": "subscription"},
+  {"concepto": "Spotify", "keys": ["SPOTIFY"], "category": "📺 Suscripciones", "kind": "subscription"},
+  {"concepto": "Disney+", "keys": ["DISNEY PLUS", "DISNEYPLUS"], "category": "📺 Suscripciones", "kind": "subscription"},
+  {"concepto": "HBO Max", "keys": ["HBO MAX", "HBOMAX"], "category": "📺 Suscripciones", "kind": "subscription"},
+  {"concepto": "YouTube", "keys": ["YOUTUBE"], "category": "📺 Suscripciones", "kind": "subscription"},
+  {"concepto": "Amazon Prime", "keys": ["AMAZON PRIME", "PRIME VIDEO"], "category": "📺 Suscripciones", "kind": "subscription"},
+  {"concepto": "Apple", "keys": ["APPLE COM BILL", "ITUNES"], "category": "📺 Suscripciones", "kind": "subscription"},
+  {"concepto": "Claude", "keys": ["ANTHROPIC", "CLAUDE AI"], "category": "📺 Suscripciones", "kind": "subscription"},
+  {"concepto": "ChatGPT", "keys": ["OPENAI", "CHATGPT"], "category": "📺 Suscripciones", "kind": "subscription"},
+
+  {"concepto": "Amazon", "keys": ["AMAZON", "AMZN"], "category": "🛍️ Compras", "kind": "online shop", "or": ["👗 Ropa / Accesorios", "🏡 Compras Loft", "💊 Vitaminas / Suplementos"]},
+  {"concepto": "Temu", "keys": ["TEMU"], "category": "🛍️ Compras", "kind": "online shop"},
+  {"concepto": "AliExpress", "keys": ["ALIEXPRESS"], "category": "🛍️ Compras", "kind": "online shop"},
+  {"concepto": "eBay", "keys": ["EBAY"], "category": "🛍️ Compras", "kind": "online shop"},
+
+  {"concepto": "McDonald's", "keys": ["MCDONALDS", "MC DONALDS", "MCDONALD S"], "category": "🍕 Fast Food", "kind": "fast-food chain", "or": ["🚗 Delivery"]},
+  {"concepto": "Burger King", "keys": ["BURGER KING"], "category": "🍕 Fast Food", "kind": "fast-food chain", "or": ["🚗 Delivery"]},
+  {"concepto": "KFC", "keys": ["KFC"], "category": "🍕 Fast Food", "kind": "fast-food chain", "or": ["🚗 Delivery"]},
+  {"concepto": "Wendy's", "keys": ["WENDYS", "WENDY S"], "category": "🍕 Fast Food", "kind": "fast-food chain", "or": ["🚗 Delivery"]},
+  {"concepto": "Pizza Hut", "keys": ["PIZZA HUT"], "category": "🍕 Fast Food", "kind": "fast-food chain", "or": ["🚗 Delivery"]},
+  {"concepto": "Domino's", "keys": ["DOMINOS", "DOMINO S"], "category": "🍕 Fast Food", "kind": "fast-food chain", "or": ["🚗 Delivery"]},
+  {"concepto": "Little Caesars", "keys": ["LITTLE CAESARS"], "category": "🍕 Fast Food", "kind": "fast-food chain", "or": ["🚗 Delivery"]},
+  {"concepto": "Taco Bell", "keys": ["TACO BELL"], "category": "🍕 Fast Food", "kind": "fast-food chain", "or": ["🚗 Delivery"]},
+  {"concepto": "Popeyes", "keys": ["POPEYES"], "category": "🍕 Fast Food", "kind": "fast-food chain", "or": ["🚗 Delivery"]},
+  {"concepto": "Pollo Victorina", "keys": ["POLLO VICTORINA"], "category": "🍕 Fast Food", "kind": "fast-food chain", "or": ["🚗 Delivery"]},
+
+  {"concepto": "Arajet", "keys": ["ARAJET"], "category": "✈️ Viajes", "kind": "airline"},
+  {"concepto": "JetBlue", "keys": ["JETBLUE"], "category": "✈️ Viajes", "kind": "airline"},
+  {"concepto": "American Airlines", "keys": ["AMERICAN AIRLINES", "AMERICAN AIR"], "category": "✈️ Viajes", "kind": "airline"},
+  {"concepto": "Copa Airlines", "keys": ["COPA AIRLINES", "COPA AIR"], "category": "✈️ Viajes", "kind": "airline"},
+  {"concepto": "Airbnb", "keys": ["AIRBNB"], "category": "✈️ Viajes", "kind": "lodging"},
+  {"concepto": "Booking.com", "keys": ["BOOKING COM"], "category": "✈️ Viajes", "kind": "lodging"},
+
+  {"concepto": "Caribbean Cinemas", "keys": ["CARIBBEAN CINEMAS"], "category": "🎉 Salidas", "kind": "cinema"},
+  {"concepto": "Palacio del Cine", "keys": ["PALACIO DEL CINE"], "category": "🎉 Salidas", "kind": "cinema"},
+
+  {"concepto": "Ferretería Americana", "keys": ["FERRETERIA AMERICANA"], "category": "🏡 Compras Loft", "kind": "home store", "or": ["🛍️ Compras"]},
+  {"concepto": "Ochoa", "keys": ["FERRETERIA OCHOA", "OCHOA"], "category": "🏡 Compras Loft", "kind": "home store", "or": ["🛍️ Compras"]},
+  {"concepto": "Casa Cuesta", "keys": ["CASA CUESTA"], "category": "🏡 Compras Loft", "kind": "home store", "or": ["🛍️ Compras"]}
+ ]
+}

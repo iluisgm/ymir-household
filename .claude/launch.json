@@ -1,0 +1,44 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "financial-html",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "1991",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "HTML"
+      ],
+      "port": 1991
+    },
+    {
+      "name": "financial-react",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "REACT",
+        "run",
+        "dev"
+      ],
+      "port": 1992
+    },
+    {
+      "name": "office",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "1993",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "OFFICE"
+      ],
+      "port": 1993
+    }
+  ]
+}

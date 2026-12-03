@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es-DO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#1b2140">
+  <title>Oficina · Ymir</title>
+  <link rel="stylesheet" href="office.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <main id="viewport" aria-label="La oficina de Ymir: Erwin, Joy e Ymir trabajando frente al mar">
+    <div id="world">
+      <!-- Layers, back to front (OFFICE/PLAN.md): the view, the room, the
+           actors (characters and props that can stand in front of them),
+           the light. -->
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <div id="room" class="layer" aria-hidden="true"></div>
+      <div id="actors" class="layer"></div>
+      <div id="light" class="layer" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <header id="ui">
+    <div class="chip" role="status">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="title">Oficina <span class="sep">·</span> Ymir</span>
+      <span class="clock"><time id="clock">—</time><span class="phase" id="phase"></span></span>
+    </div>
+  </header>
+  <div id="hint" aria-hidden="true">Desliza para mirar</div>
+
+  <!-- The interior tint: one colour matrix the room and actors share, so
+       night darkens surfaces but never the glowing screens or the view. -->
+  <svg id="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="tint" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feColorMatrix id="tint-matrix" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+      </filter>
+    </defs>
+  </svg>
+</body>
+</html>

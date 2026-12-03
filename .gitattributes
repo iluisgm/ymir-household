@@ -1,0 +1,15 @@
+# One Windows machine, one Mac. Without this, every file either person
+# touches shows up as a whole-file diff because of CRLF vs LF.
+# Normalize to LF in the repo; git checks out whatever the platform wants.
+* text=auto eol=lf
+
+# Shell scripts must keep LF even on Windows or they will not run.
+*.sh text eol=lf
+
+# Binary: never try to merge or diff these as text.
+*.xlsx binary
+*.zip  binary
+*.png  binary
+*.jpg  binary
+*.woff binary
+*.woff2 binary

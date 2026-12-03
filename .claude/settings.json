@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(git pull:*)",
+      "Bash(python3 ymir_paths.py)",
+      "Bash(python3 refresh.py)",
+      "Bash(npm install)",
+      "Bash(npm run build:*)",
+      "Bash(npm --prefix REACT run build:*)"
+    ],
+    "deny": [
+      "Read(~/.claude/channels/**)"
+    ]
+  }
+}

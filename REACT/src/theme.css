@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;1,6..96,400&family=Libre+Franklin:wght@400;500;600&family=Yellowtail&family=Prata&family=Karla:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@500;600;700&family=Jost:wght@400;500;600&display=swap');
+
+/* Version B's skin tokens: the [data-skin] colour blocks below are the same
+   as the ones in HTML/template.html's <style>, and stay identical (CLAUDE.md,
+   rule 1), so both versions share one palette. Everything else about Version
+   B's look is in src/ui/ui.css, which has no HTML twin. */
+
+html, body, #root { margin:0; padding:0; min-height:100%; }
+body { -webkit-font-smoothing:antialiased; }
+#root a { text-decoration:none; }
+#root button, #root input { font-family:inherit; }
+#root ::placeholder { color:var(--muted); opacity:1; }
+
+[data-skin="editorial"] {
+  --paper:#FDF6F3; --card:#FFFFFF; --ink:#2B2320; --ink2:#6E5F58; --muted:#9C8B83;
+  --line:rgba(43,35,32,.15); --track:#EFE3DC; --hero:#D98868; --hero-ink:#FFF8F4;
+  --a1:#D98868; --a1d:#A85A3E; --a1c:rgba(217,136,104,.18);
+  --a2:#7A93B8; --a2d:#4C6A94; --a2c:rgba(122,147,184,.18);
+  --a3:#8FA37E; --a3d:#5F7245; --a3c:rgba(143,163,126,.20);
+  --a4:#E3B23C; --a4d:#9A7415; --a4c:rgba(227,178,60,.22);
+  font-family:'Libre Franklin', system-ui, sans-serif; color:var(--ink); background:var(--paper);
+}
+[data-skin="editorial"][data-theme="dark"] {
+  --paper:#1E1917; --card:#261F1D; --ink:#F7EDE8; --ink2:#C9B8B0; --muted:#9A877F;
+  --line:rgba(247,237,232,.16); --track:#332B27;
+}
+[data-skin="pastel"] {
+  --paper:#FBF7F4; --card:#FFFFFF; --ink:#302A33; --ink2:#6E6472; --muted:#9A90A0;
+  --line:#EDE4EA; --track:#F1EBEF;
+  --a1:#C3CBEB; --a1d:#4F63A0; --a1c:rgba(195,203,235,.45);
+  --a2:#F6D2B4; --a2d:#B26F31; --a2c:rgba(246,210,180,.48);
+  --a3:#C6D6C0; --a3d:#537449; --a3c:rgba(198,214,192,.48);
+  --a4:#D3C4E3; --a4d:#71559B; --a4c:rgba(211,196,227,.45);
+  --rose:#EFC3CD; --rose-d:#B2566F; --rose-c:rgba(239,195,205,.42);
+  font-family:'Karla', system-ui, sans-serif; color:var(--ink); background:var(--paper);
+}
+[data-skin="pastel"][data-theme="dark"] {
+  --paper:#1B1720; --card:#241E29; --ink:#F6EFF4; --ink2:#C6B9C6; --muted:#9B8FA0;
+  --line:#332B38; --track:#332B38;
+  --a1:#8E9AD0; --a1d:#B9C3EA; --a1c:rgba(142,154,208,.28);
+  --a2:#DFAF80; --a2d:#F0C49A; --a2c:rgba(223,175,128,.25);
+  --a3:#9CB694; --a3d:#C2D8BA; --a3c:rgba(156,182,148,.28);
+  --a4:#B49FD0; --a4d:#D2C0E8; --a4c:rgba(180,159,208,.28);
+  --rose:#D79AAC; --rose-d:#EFBECB; --rose-c:rgba(215,154,172,.28);
+}
+/* Rossonero: rossonero. Black carries the structure, Milan red is the one
+   loud colour (and the colour of "over"), antique gold appears only in
+   hairlines and savings. --f-head, --ls-head, --r-*, --warn-* and
+   --donut-rest restyle the Editorial markup this skin shares; --mi-* are
+   its own parts. --donut-rest is the "Otras" slice: --muted would be the
+   same grey as the steel --a4 slice next to it. */
+[data-skin="milan"] {
+  --paper:#F3F1ED; --card:#FFFFFF; --ink:#111111; --ink2:#4A4744; --muted:#716B64;
+  --line:rgba(17,17,17,.12); --track:#E7E3DC; --hero:#0E0E0F; --hero-ink:#F4F0E8;
+  --a1:#C8102E; --a1d:#A30D25; --a1c:rgba(200,16,46,.09);
+  --a2:#161616; --a2d:#161616; --a2c:rgba(22,22,22,.07);
+  --a3:#9C7A3C; --a3d:#7A5C24; --a3c:rgba(156,122,60,.14);
+  --a4:#6B6E75; --a4d:#4D5057; --a4c:rgba(107,110,117,.13);
+  --f-head:'Cinzel','Bodoni Moda',serif; --ls-head:.04em;
+  --r-card:3px; --r-inner:2px; --r-pill:2px; --r-box:2px; --r-bar:0;
+  --warn-bg:rgba(200,16,46,.06); --warn-line:rgba(200,16,46,.35); --warn-ink:#A30D25;
+  --donut-rest:#B8B2A8;
+  --mi-nero:#0B0B0C; --mi-band-ink:#F4F0E8; --mi-band-mute:rgba(244,240,232,.6);
+  --mi-stripe:#C8102E; --mi-gold:#B08D4C;
+  --mi-hero:#0E0E0F; --mi-hero-ink:#F4F0E8; --mi-hero-sub:rgba(244,240,232,.66);
+  --mi-hero-neg:#E3243E; --mi-hero-pos:#D2B06A;
+  font-family:'Jost', system-ui, sans-serif; color:var(--ink); background:var(--paper);
+}
+[data-skin="milan"][data-theme="dark"] {
+  --paper:#0A0A0B; --card:#141415; --ink:#F2EEE7; --ink2:#BCB5AA; --muted:#8A847A;
+  --line:rgba(242,238,231,.11); --track:#26262A; --hero:#8E0C20; --hero-ink:#F7F1E8;
+  --a1:#E0263F; --a1d:#F04F64; --a1c:rgba(224,38,63,.16);
+  --a2:#E6E1D8; --a2d:#F2EEE7; --a2c:rgba(230,225,216,.10);
+  --a3:#C9A45C; --a3d:#D9B976; --a3c:rgba(201,164,92,.16);
+  --a4:#8F939A; --a4d:#B2B6BC; --a4c:rgba(143,147,154,.16);
+  --warn-bg:rgba(224,38,63,.10); --warn-line:rgba(224,38,63,.45); --warn-ink:#F04F64;
+  --donut-rest:#4F4B45;
+  --mi-stripe:#D0142F; --mi-gold:#C9A45C;
+  --mi-hero:linear-gradient(135deg,#9E0E25 0%,#690919 100%); --mi-hero-ink:#F7F1E8;
+  --mi-hero-sub:rgba(247,241,232,.8); --mi-hero-neg:#F7F1E8; --mi-hero-pos:#F1D79A;
+}

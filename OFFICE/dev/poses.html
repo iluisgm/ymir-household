@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es-DO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hoja de poses · La Oficina</title>
+  <style>
+    :root { --bg: #f3efe6; --ink: #2b2522; --line: #e2d9c8; --muted: #8a7f73; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px 24px 40px; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    h2 { font-size: 15px; margin: 18px 0 6px; color: var(--muted); font-weight: 600; }
+    .strip { position: relative; background: #fbf8f1; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .floor { background: linear-gradient(#fbf8f1 82%, #ead9bd 82%); }
+    .floor::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 18%; background: repeating-linear-gradient(90deg, transparent 0 38px, rgba(168, 121, 67, 0.35) 38px 40px); }
+    .row { display: flex; align-items: stretch; border-bottom: 1px solid var(--line); }
+    .row.head { border: 0; font-weight: 600; color: var(--muted); }
+    .label { width: 140px; flex: none; padding: 8px 8px 0 0; font: 600 13px ui-monospace, monospace; }
+    .col { text-align: center; }
+    .cell { position: relative; flex: none; border-left: 1px solid var(--line); background: linear-gradient(transparent calc(100% - 12px), #efe6d6 calc(100% - 12px)); }
+    /* The office's actor rules (office.css), inlined. */
+    .actor { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .actor > svg { position: absolute; overflow: visible; }
+    .agent svg.rim { opacity: 0; }
+    @keyframes steam-rise {
+      0% { transform: translate(0, 6px) scale(0.9); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translate(var(--drift, 4px), -34px) scale(1.25); opacity: 0; }
+    }
+    .steam path { transform-box: fill-box; transform-origin: 50% 100%; animation: steam-rise 3.6s ease-out infinite; }
+    .steam path:nth-child(2) { animation-delay: -1.8s; --drift: -5px; }
+  </style>
+</head>
+<body>
+  <h1>La Oficina · hoja de poses</h1>
+  <div id="app"></div>
+  <script type="module" src="poses.js"></script>
+</body>
+</html>

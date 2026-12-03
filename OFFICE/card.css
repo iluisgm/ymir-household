@@ -1,0 +1,80 @@
+/* card.css — the agent card: a floating card on desktop, a bottom sheet on phones. */
+
+.agent { cursor: default; }
+.agent svg.body { pointer-events: none; }
+.agent svg.body g { pointer-events: visiblePainted; }
+.agent:focus-visible { outline: none; filter: drop-shadow(0 0 7px var(--glow, #f2b33d)); }
+@media (hover: hover) {
+  .agent:hover { cursor: pointer; filter: drop-shadow(0 0 9px var(--glow, #f2b33d)); }
+}
+
+#card {
+  --card-soft: color-mix(in srgb, var(--chip-ink) 82%, transparent);
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  top: 76px;
+  z-index: 20;
+  width: 300px;
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  padding: 18px 18px 16px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-line);
+  box-shadow: 0 10px 34px rgba(30, 26, 60, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  color: var(--chip-ink);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.35;
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.2, 1.2, 0.4, 1), background 1.5s ease, color 1.5s ease;
+}
+#card[hidden] { display: none; }
+#card.open { opacity: 1; transform: none; pointer-events: auto; }
+#card::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--card-accent, var(--accent));
+}
+#card .head { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+#card .portrait { width: 52px; height: 52px; flex: none; border-radius: 50%; background: color-mix(in srgb, var(--card-accent) 26%, #fffaf0); box-shadow: 0 0 0 2px var(--card-accent); overflow: hidden; }
+#card .portrait svg { display: block; width: 100%; height: 100%; }
+#card h2 { margin: 0; font-size: 18px; font-weight: 700; }
+#card .role { color: var(--card-soft); font-size: 14.5px; font-weight: 600; margin-top: 1px; }
+#card .close {
+  position: absolute; right: 10px; top: 12px; width: 30px; height: 30px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--card-soft); font: inherit; font-size: 20px; line-height: 1; cursor: pointer;
+}
+#card .close:hover, #card .close:focus-visible { background: rgba(120, 100, 90, 0.16); outline: none; }
+#card .state { margin: 14px 0 2px; font-weight: 700; }
+#card .since, #card .doing { color: var(--card-soft); font-size: 14px; }
+#card .doing { margin-top: 2px; }
+#card h3 { margin: 14px 0 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--card-soft); }
+#card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+#card li { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+#card .dot { width: 9px; height: 9px; flex: none; border-radius: 50%; background: #aaa; }
+#card .dot.ok { background: #4caf7a; box-shadow: 0 0 6px rgba(76, 175, 122, 0.7); }
+#card .dot.wait { background: #f2b33d; }
+#card .dot.bad { background: #e0614f; }
+#card .dot.off { background: #b3a89e; }
+#card .tgbtn {
+  display: block; margin-top: 16px; padding: 10px 14px; border-radius: 999px; text-align: center; text-decoration: none;
+  font-weight: 700; color: #fff; background: var(--card-accent); text-shadow: 0 1px 1px rgba(0,0,0,.3); box-shadow: 0 3px 10px rgba(30, 26, 60, 0.18);
+}
+#card .tgbtn:hover, #card .tgbtn:focus-visible { filter: brightness(1.06); outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 1px; }
+#card .demo { margin: 10px 0 0; font-size: 12px; color: var(--card-soft); text-align: center; }
+#card .soon { margin: 14px 0 2px; color: var(--card-soft); font-size: 14px; }
+#card .portrait.vacant { display: grid; place-items: center; font-size: 24px; background: color-mix(in srgb, var(--chip-ink) 10%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--chip-ink) 35%, transparent); }
+
+@media (max-width: 640px) {
+  #card {
+    left: 0; right: 0; top: auto; bottom: 0; width: auto; max-width: none;
+    border-radius: 22px 22px 0 0;
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+    transform: translateY(40px);
+  }
+}
+@media (prefers-reduced-motion: reduce) { #card { transition: opacity 0.1s; transform: none; } }
