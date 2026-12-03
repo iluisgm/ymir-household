@@ -308,3 +308,8 @@ Ymir/                    <- this repo, in git, OUTSIDE OneDrive
 - `YMIR.md` — the charter: the divisions, their rules, how they talk
 - `HANDOFF.md` — what the last session did and what comes next
 - `ERWIN/WORKBOOK.md` — the workbook, cell by cell
+
+## License
+
+[MIT](LICENSE). The Planifesto template the workbook is built from belongs to its author and is not covered.
+Nothing here is financial advice.
