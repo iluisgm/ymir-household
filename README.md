@@ -1,5 +1,7 @@
 # Ymir ✨
 
+![The Financial dashboard in its three skins: Editorial, Pastel and Rossonero](docs/images/hero-three-skins.png)
+
 Ymir runs a household's finances with a small team of AI agents and two
 dashboards. This repo holds the code; your data stays in your own OneDrive,
 outside it. The finance division is **Financial**: two dashboards built on
@@ -15,6 +17,39 @@ workbook is shown to a person first and goes in only after a yes.
 > point the scripts at the data (`ymir.config.json`) and what has to be built
 > before anything shows up. A fresh clone does not come with the dashboards
 > already compiled.
+
+## What it looks like
+
+All of these show the sample household's made-up year, never real data. The
+dashboard has three skins, each with a light and a dark theme, switched from
+the pill at the bottom right.
+
+| | Light | Dark |
+|---|---|---|
+| **Editorial** | ![Editorial, light](docs/images/editorial-light-resumen.png) | ![Editorial, dark](docs/images/editorial-dark-resumen.png) |
+| **Pastel** | ![Pastel, light](docs/images/pastel-light-resumen.png) | ![Pastel, dark](docs/images/pastel-dark-resumen.png) |
+| **Rossonero** | ![Rossonero, light](docs/images/milan-light-resumen.png) | ![Rossonero, dark](docs/images/milan-dark-resumen.png) |
+
+Seven tabs: Resumen, Mes, Categorías, Deudas, Ahorros, Tarjetas and Reportes.
+
+| The month, with its budget bars | Where the money went |
+|---|---|
+| ![The Mes tab](docs/images/editorial-light-mes.png) | ![The Categorías tab](docs/images/pastel-light-categorias.png) |
+| **Loans and what is left to pay** | **Savings goals** |
+| ![The Deudas tab](docs/images/milan-light-deudas.png) | ![The Ahorros tab](docs/images/pastel-light-ahorros.png) |
+
+It works on a phone too:
+
+![The dashboard on a phone, in the three skins](docs/images/mobile.png)
+
+**Try it without a workbook.** `SRC/etl/sample_data.py` writes a made-up
+year for the sample household, so you can see the dashboard before setting
+anything up:
+
+```bash
+python3 SRC/etl/sample_data.py   # writes SRC/data/financial.json
+python3 SRC/etl/build_html.py    # writes HTML/Financial.html, open it in a browser
+```
 
 ## Set it up for your household
 
